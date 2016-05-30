@@ -91,5 +91,15 @@ _None_
 
 # Index changes
 ## Changed methods (0)
+
+_None_
+
 ## Added methods (0)
+
+_None_
+
 ## Removed methods (1)
+
+| Method | Note |
+| :---: | :---: |
+| EncodeParams | This method was only here to internally escape URL. Since it was only calling `url.QueryEscape`, we removed it and replaced each call to `QueryEscape` directly. |
