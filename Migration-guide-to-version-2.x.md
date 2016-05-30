@@ -53,6 +53,11 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 
 ## Removed methods (2)
 
+| Method | Note |
+| :---: | :---: |
+| BrowseFrom | This method was used to browse the index after a first call to the `Browse` method, used to retrieve the browsing cursor. We felt that it was too complicated and merged it with the new `Browse` method. Now, the `Browse` method does the same as before when passing an empty string as a `cursor` and does the job of the previous `BrowseFrom` otherwise. |
+| CustomBatch | `CustomBatch` was internally used by the `Batch` method. It was useless to keep two (exported) methods to do nearly the same job. Now, there’s only the `Batch` method to perform batched operations. |
+
 # Client changes
 ## Changed methods (13)
 ## Added methods (0)
