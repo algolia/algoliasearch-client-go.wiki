@@ -14,7 +14,7 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | Delete | - | Typed result (`DeleteTaskRes`) |
 | Clear | - | Typed result (`UpdateTaskRes`) |
 | GetObject | `attributes` is now a slice instead of a variadic parameter | Typed result (`Object`) |
-| GetObjects | `objectIDs` is now a slice intead of a variadic parameter | Typed result (`[]Object`) |
+| GetObjects | `objectIDs` is now a slice instead of a variadic parameter | Typed result (`[]Object`) |
 | DeleteObject | - | Typed result (`DeleteTaskRes`) |
 | GetSettings | - | Typed result (`Settings`) |
 | SetSettings | `settings` is now a `Map` instead of a `interface{}` | Typed result (`UpdateTaskRes`) |
@@ -73,7 +73,7 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | GetKey | - | Typed result (`Key`) |
 | DeleteKey | - | Typed result (`DeleteKey`) |
 | GetLogs | Parameters are required to be passed in a Map | Typed result (`[]LogRes`) |
-| GenerateSecuredAPIKey | Paremeters previously passed as `public` and `userToken` are now passed in a single Map.  | - |
+| GenerateSecuredAPIKey | Parameters previously passed as `public` and `userToken` are now passed in a single Map.  | - |
 | MultipleQueries | Now expect `queries` as a `[]IndexedQuery` and the `strategy` string | Typed result (`[]MultipleQueryRes`) |
 | Batch (previously named `CustomBatch`) | Typed parameter (`[]BatchOperationIndexed`) | Typed result (`MultipleBatchRes`) |
 
