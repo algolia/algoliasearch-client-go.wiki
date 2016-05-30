@@ -60,8 +60,34 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 
 # Client changes
 ## Changed methods (13)
+
+| Method | Parameter(s) | Return value(s) |
+| :---: | :---: | :---: |
+| ListIndexes | - | Typed result (`[]IndexRes`) |
+| InitIndex | - | Returns an `Index` interface instead of a `*Index` (v1 implementation) |
+| ListKeys | - | Typed result (`[]Key`) |
+| MoveIndex | - | Typed result (`UpdateTaskRes`) |
+| CopyIndex | - | Typed result (`UpdateTaskRes`) |
+| AddKey | Still takes the ACL as a slice of string but all the other parameters have to be passed in a Map | Typed result (`AddKeyRes`) |
+| UpdateKey | Only takes the key string value and all the other parameters have to be passed in a Map | Typed result (`UpdateKeyRes`) |
+| GetKey | - | Typed result (`Key`) |
+| DeleteKey | - | Typed result (`DeleteKey`) |
+| GetLogs | Parameters are required to be passed in a Map | Typed result (`[]LogRes`) |
+| GenerateSecuredAPIKey | Paremeters previously passed as `public` and `userToken` are now passed in a single Map.  | - |
+| MultipleQueries | Now expect `queries` as a `[]IndexedQuery` and the `strategy` string | Typed result (`[]MultipleQueryRes`) |
+| Batch (previously named `CustomBatch`) | Typed parameter (`[]BatchOperationIndexed`) | Typed result (`MultipleBatchRes`) |
+
 ## Added methods (0)
+
+_None_
+
 ## Removed methods (3)
+
+| Method | Note |
+| :---: | :---: |
+| AddKeyWithParam | Previously, `AddKey` was a wrapper of `AddKeyWithParam`. We simplify the implementation in order to have only one method to add a key. |
+| UpdateKeyWithParam | Previously, `UpdateKey` was a wrapper of `UpdateKeyWithParam`. We simplify the implementation in order to have only one method to update a key. |
+| EncodeParams | This method was only here to internally escape URL. Since it was only calling `url.QueryEscape` from the `Transport`, we removed it and replaced each call to `QueryEscape` directly. |
 
 # Index changes
 ## Changed methods (0)
