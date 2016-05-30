@@ -1,3 +1,5 @@
+# Table of contents
+
 * [Index changes](migration-guide-to-version-2.x#index-changes)
   * [Changed methods (33)](migration-guide-to-version-2.x#changed-methods-33)
   * [Added methods (1)](migration-guide-to-version-2.x#added-methods-1)
