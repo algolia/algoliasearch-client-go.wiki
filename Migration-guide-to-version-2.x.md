@@ -45,8 +45,12 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | Search | `params` is now a `Map` instead of an `interface{}` | Typed result (`QueryRes`) |
 | DeleteByQuery | `params` is now a `Map` instead of an `map[string]interface{}` | Typed result (`BatchRes`) |
 
-
 ## Added methods (1)
+
+| Method | Note |
+| :---: | :---: |
+| GetStatus | Use it to retrieve the status of a task. This method was previously unexported but we decided to change that because it may help the user to have a better control on the running tasks, especially since the `TaskID` field is present in nearly each response. |
+
 ## Removed methods (2)
 
 # Client changes
