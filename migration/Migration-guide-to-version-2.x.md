@@ -43,7 +43,7 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | Browse | Only takes one Map containing all the parameters | Typed result (`BrowseRes`) |
 | BrowseAll | `params` is now a `Map` instead of an `interface{}` Returns an `IndexIterator` interface instead of a `*IndexIterator` (v1 implementation) |
 | Search | `params` is now a `Map` instead of an `interface{}` | Typed result (`QueryRes`) |
-| DeleteByQuery | `params` is now a `Map` instead of an `map[string]interface{}` | Typed result (`BatchRes`) |
+| DeleteByQuery | `params` is now a `Map` instead of an `map[string]interface{}`. | Only returns an error because it now hangs until the deletion of all the matching records, there's no need to call `WaitTask` after it. |
 
 ## Added methods (1)
 
