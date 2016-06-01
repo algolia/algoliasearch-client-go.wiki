@@ -77,9 +77,12 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | MultipleQueries | Now expect `queries` as a `[]IndexedQuery` and the `strategy` string | Typed result (`[]MultipleQueryRes`) |
 | Batch (previously named `CustomBatch`) | Typed parameter (`[]BatchOperationIndexed`) | Typed result (`MultipleBatchRes`) |
 
-## Added methods (0)
+## Added methods (2)
 
-_None_
+| Method | Note |
+| :---: | :---: |
+| DeleteIndex | Method used to delete an index according to its name |
+| ClearIndex | Method used to clear an index according to its name |
 
 ## Removed methods (3)
 
