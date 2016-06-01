@@ -20,10 +20,10 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | SetSettings | `settings` is now a `Map` instead of a `interface{}` | Typed result (`UpdateTaskRes`) |
 | WaitTask | The parameter is now the `taskID` integer instead of an `interface{}` hiding a float or a map containing a taskID field Only returns an error if the task hasn’t finished properly |
 | ListKeys | - | Typed result (`[]Keys`) |
-| AddKey | Still takes the ACL as a slice of string but all the other parameters have to be passed in a Map | Typed result (`AddKeyRes`) |
-| UpdateKey | Only takes the key string value and all the other parameters have to be passed in a Map | Typed result (`UpdateKeyRes`) |
-| GetKey | - | Typed result (`Key`) |
-| DeleteKey | - | Typed result (`DeleteRes`) |
+| AddUserKey (previously named `AddKey`) | Still takes the ACL as a slice of string but all the other parameters have to be passed in a Map | Typed result (`AddKeyRes`) |
+| UpdateUserKey (previously named `UpdateKey`) | Only takes the key string value and all the other parameters have to be passed in a Map | Typed result (`UpdateKeyRes`) |
+| GetUserKey (previously named `GetKey`) | - | Typed result (`Key`) |
+| DeleteUserKey (previously named `DeleteKey`) | - | Typed result (`DeleteRes`) |
 | AddObject | `object` in now typed as an `Object` (`Map`) | Typed result (`CreateObjectRes`) |
 | UpdateObject | `object` is now typed as an `Object` which must contains the `objectID` value | Typed result (`UpdateObjectRes`) |
 | PartialUpdateObject | `object` is now typed as an `Object` which must contains the `objectID` value | Typed result (`UpdateTaskRes`) |
@@ -39,7 +39,7 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | AddSynonym (previously named `SaveSynonym`) | Same parameters except the `synonym` itself which becomes a `Synonym` type instead of an `interface{}` | Typed result (`UpdateTaskRes`) |
 | DeleteSynonym | - | Typed result (`DeleteTaskRes`) |
 | ClearSynonyms | - | Typed result (`UpdateTaskRes`) |
-| BatchSynonyms | Same paremeters except the `synonyms` itself which becomes a `[]Synonym` instead of a `[]interface{}` | Typed result (`UpdateTaskRes`) |
+| BatchSynonyms | Same parameters except the `synonyms` itself which becomes a `[]Synonym` instead of a `[]interface{}` | Typed result (`UpdateTaskRes`) |
 | Browse | Only takes one Map containing all the parameters | Typed result (`BrowseRes`) |
 | BrowseAll | `params` is now a `Map` instead of an `interface{}` Returns an `IndexIterator` interface instead of a `*IndexIterator` (v1 implementation) |
 | Search | `params` is now a `Map` instead of an `interface{}` | Typed result (`QueryRes`) |
@@ -68,10 +68,10 @@ The `Client` and `Index` are now interfaces while their respective implementatio
 | ListKeys | - | Typed result (`[]Key`) |
 | MoveIndex | - | Typed result (`UpdateTaskRes`) |
 | CopyIndex | - | Typed result (`UpdateTaskRes`) |
-| AddKey | Still takes the ACL as a slice of string but all the other parameters have to be passed in a Map | Typed result (`AddKeyRes`) |
-| UpdateKey | Only takes the key string value and all the other parameters have to be passed in a Map | Typed result (`UpdateKeyRes`) |
-| GetKey | - | Typed result (`Key`) |
-| DeleteKey | - | Typed result (`DeleteKey`) |
+| AddUserKey (previously named `AddKey`) | Still takes the ACL as a slice of string but all the other parameters have to be passed in a Map | Typed result (`AddKeyRes`) |
+| UpdateUserKey (previously named `UpdateKey`) | Only takes the key string value and all the other parameters have to be passed in a Map | Typed result (`UpdateKeyRes`) |
+| GetUserKey (previously named `GetKey`) | - | Typed result (`Key`) |
+| DeleteUserKey (previously named `DeleteKey`) | - | Typed result (`DeleteKey`) |
 | GetLogs | Parameters are required to be passed in a Map | Typed result (`[]LogRes`) |
 | GenerateSecuredAPIKey | Parameters previously passed as `public` and `userToken` are now passed in a single Map.  | - |
 | MultipleQueries | Now expect `queries` as a `[]IndexedQuery` and the `strategy` string | Typed result (`[]MultipleQueryRes`) |
